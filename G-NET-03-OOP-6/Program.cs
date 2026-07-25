@@ -346,4 +346,65 @@ namespace OOPAssignment06
     }
 
     #endregion
+
+    #region PROGRAM ENTRY POINT
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            #region PART 02: PRACTICAL EXECUTION
+
+            // a. Compiler restriction demonstration
+            // Ticket t = new Ticket("Test", 100); // ERROR: CS0144 Cannot create an instance of the abstract type or interface 'Ticket'
+
+            // Open Cinema
+            Cinema cinema = new Cinema("Grand Cinema");
+            cinema.OpenCinema();
+            Console.WriteLine();
+
+            // b. Create one of each ticket type and book them
+            StandardTicket t1 = new StandardTicket("Inception", 80m, "A5");
+            VIPTicket t2 = new VIPTicket("Avengers", 200m, true);
+            IMAXTicket t3 = new IMAXTicket("Dune", 130m, true);
+
+            t1.Book();
+            t2.Book();
+            t3.Book();
+
+            // c. Add to Cinema & Print using reporting partial file
+            cinema.AddTicket(t1);
+            cinema.AddTicket(t2);
+            cinema.AddTicket(t3);
+
+            cinema.PrintAllTickets();
+            Console.WriteLine();
+
+            // d. Demonstrate Polymorphism with abstract GetFinalPrice()
+            Console.WriteLine("--- Polymorphism: Final Price per Ticket ---");
+            Ticket[] ticketList = new Ticket[] { t1, t2, t3 };
+            foreach (var ticket in ticketList)
+            {
+                Console.WriteLine($"{ticket.GetType().Name} => Final Price: {ticket.GetFinalPrice():F2}");
+            }
+            Console.WriteLine();
+
+            // e. Extension Method: Call GetReceipt naturally on object
+            Console.WriteLine("--- Extension Method: Receipt ---");
+            Console.WriteLine(t2.GetReceipt());
+            Console.WriteLine();
+
+            // f. Extension Method: Call GetTotalRevenue on ticket array
+            Console.WriteLine("--- Extension Method: Total Revenue ---");
+            decimal totalRevenue = cinema.GetTickets().GetTotalRevenue();
+            Console.WriteLine($"Total Revenue: {totalRevenue:F2}");
+
+            // g. Close Cinema
+            cinema.CloseCinema();
+
+            #endregion
+        }
+    }
+
+    #endregion
 }
