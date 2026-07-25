@@ -61,4 +61,90 @@ namespace OOPAssignment06
     }
 
     #endregion
+    #region PART 02 - QUESTION 1: ABSTRACT BASE TICKET CLASS
+
+    // Abstract class prevents instantiation of plain Ticket instances directly
+    public abstract class Ticket : IPrintable, IBookable, ICloneable
+    {
+        private static int totalTickets = 0;
+
+        private string movieName = "Unknown";
+        private decimal price = 1m;
+
+        public int TicketId { get; }
+
+        public string MovieName
+        {
+            get => movieName;
+            set
+            {
+                if (!string.IsNullOrWhiteSpace(value))
+                {
+                    movieName = value;
+                }
+            }
+        }
+
+        public decimal Price
+        {
+            get => price;
+            set
+            {
+                if (value > 0)
+                {
+                    price = value;
+                }
+            }
+        }
+
+        // Concrete Property
+        public decimal TaxRate { get; } = 0.14m;
+
+        // Abstract Method: Every ticket category MUST provide its own final price calculation
+        public abstract decimal GetFinalPrice();
+
+        // Concrete Implementation of IBookable
+        public bool IsBooked { get; private set; }
+
+        protected Ticket(string movieName, decimal price)
+        {
+            TicketId = ++totalTickets;
+            MovieName = movieName;
+            Price = price;
+            IsBooked = false;
+        }
+
+        protected Ticket(Ticket other)
+        {
+            TicketId = ++totalTickets;
+            MovieName = other.MovieName;
+            Price = other.Price;
+            IsBooked = false;
+        }
+
+        public bool Book()
+        {
+            if (IsBooked) return false;
+            IsBooked = true;
+            return true;
+        }
+
+        public bool Cancel()
+        {
+            if (!IsBooked) return false;
+            IsBooked = false;
+            return true;
+        }
+
+        // Virtual Method: Can be overriden by child classes
+        public virtual void Print()
+        {
+            string bookedStr = IsBooked ? "Yes" : "No";
+            Console.Write($"[Ticket #{TicketId}] {MovieName} | Price: {Price:F0} | Final: {GetFinalPrice():F2} | Booked: {bookedStr}");
+        }
+
+        public abstract object Clone();
+    }
+
+    #endregion
 }
