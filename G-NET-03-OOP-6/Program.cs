@@ -46,4 +46,19 @@ namespace OOPAssignment06
     }
 
     #endregion
+    #region CUSTOM INTERFACES
+
+    public interface IPrintable
+    {
+        void Print();
+    }
+
+    public interface IBookable
+    {
+        bool IsBooked { get; }
+        bool Book();
+        bool Cancel();
+    }
+
+    #endregion
 }
