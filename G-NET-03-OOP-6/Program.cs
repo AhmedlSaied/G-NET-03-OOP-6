@@ -243,4 +243,45 @@ namespace OOPAssignment06
     }
 
     #endregion
+    #region PART 02 - QUESTION 2: PARTIAL CLASS (FILE 1 - Cinema.Core.cs)
+
+    public partial class Cinema
+    {
+        public string CinemaName { get; set; }
+        private readonly Projector projector;
+        private readonly Ticket[] tickets = new Ticket[20];
+
+        public Cinema(string cinemaName)
+        {
+            CinemaName = cinemaName;
+            projector = new Projector();
+        }
+
+        public bool AddTicket(Ticket t)
+        {
+            for (int i = 0; i < tickets.Length; i++)
+            {
+                if (tickets[i] == null)
+                {
+                    tickets[i] = t;
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        public void OpenCinema()
+        {
+            Console.WriteLine("=== Cinema Opened ===");
+            projector.Start();
+        }
+
+        public void CloseCinema()
+        {
+            Console.WriteLine("\n=== Cinema Closed ===");
+            projector.Stop();
+        }
+    }
+
+    #endregion
 }
