@@ -284,4 +284,24 @@ namespace OOPAssignment06
     }
 
     #endregion
+    #region PART 02 - QUESTION 2: PARTIAL CLASS (FILE 2 - Cinema.Reporting.cs)
+
+    public partial class Cinema
+    {
+        public void PrintAllTickets()
+        {
+            Console.WriteLine("--- All Tickets (from Cinema.Reporting) ---");
+            for (int i = 0; i < tickets.Length; i++)
+            {
+                if (tickets[i] != null)
+                {
+                    tickets[i].Print();
+                }
+            }
+        }
+
+        public Ticket[] GetTickets() => tickets;
+    }
+
+    #endregion
 }
