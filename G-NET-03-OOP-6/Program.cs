@@ -304,4 +304,46 @@ namespace OOPAssignment06
     }
 
     #endregion
+    #region PART 02 - QUESTION 3: EXTENSION METHODS
+
+    public static class TicketExtensions
+    {
+        // Extension Method 1: Generate Receipt String
+        public static string GetReceipt(this Ticket ticket)
+        {
+            string type = ticket switch
+            {
+                StandardTicket => "Standard",
+                VIPTicket => "VIP",
+                IMAXTicket => "IMAX",
+                _ => "General"
+            };
+
+            string status = ticket.IsBooked ? "Booked" : "Not Booked";
+
+            return "========== RECEIPT ==========\n" +
+                  $"  Movie    : {ticket.MovieName}\n" +
+                  $"  Type     : {type}\n" +
+                  $"  Price    : {ticket.Price:F0}\n" +
+                  $"  Final    : {ticket.GetFinalPrice():F2}\n" +
+                  $"  Status   : {status}\n" +
+                   "=============================";
+        }
+
+        // Extension Method 2: Calculate Total Revenue from Ticket Array
+        public static decimal GetTotalRevenue(this Ticket[] tickets)
+        {
+            decimal totalRevenue = 0m;
+            foreach (var ticket in tickets)
+            {
+                if (ticket != null && ticket.IsBooked)
+                {
+                    totalRevenue += ticket.GetFinalPrice();
+                }
+            }
+            return totalRevenue;
+        }
+    }
+
+    #endregion
 }
