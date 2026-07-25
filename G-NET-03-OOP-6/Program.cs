@@ -147,4 +147,100 @@ namespace OOPAssignment06
     }
 
     #endregion
+    #region PART 02 - QUESTION 1 (CONT.): CHILD TICKET CLASSES
+
+    public class StandardTicket : Ticket
+    {
+        public string SeatNumber { get; set; }
+
+        public StandardTicket(string movieName, decimal price, string seatNumber)
+            : base(movieName, price)
+        {
+            SeatNumber = seatNumber;
+        }
+
+        public StandardTicket(StandardTicket other) : base(other)
+        {
+            SeatNumber = other.SeatNumber;
+        }
+
+        public override decimal GetFinalPrice()
+        {
+            return Price + (Price * TaxRate);
+        }
+
+        public override void Print()
+        {
+            string bookedStr = IsBooked ? "Yes" : "No";
+            Console.WriteLine($"[Ticket #{TicketId}] {MovieName} | Standard | Seat: {SeatNumber} | Price: {Price:F0} | Final: {GetFinalPrice():F2} | Booked: {bookedStr}");
+        }
+
+        public override object Clone() => new StandardTicket(this);
+    }
+
+    public class VIPTicket : Ticket
+    {
+        public bool LoungeAccess { get; set; }
+        public decimal ServiceFee { get; } = 50m;
+
+        public VIPTicket(string movieName, decimal price, bool loungeAccess)
+            : base(movieName, price)
+        {
+            LoungeAccess = loungeAccess;
+        }
+
+        public VIPTicket(VIPTicket other) : base(other)
+        {
+            LoungeAccess = other.LoungeAccess;
+            ServiceFee = other.ServiceFee;
+        }
+
+        public override decimal GetFinalPrice()
+        {
+            return (Price + ServiceFee) + ((Price + ServiceFee) * TaxRate);
+        }
+
+        public override void Print()
+        {
+            string loungeStr = LoungeAccess ? "Yes" : "No";
+            string bookedStr = IsBooked ? "Yes" : "No";
+            Console.WriteLine($"[Ticket #{TicketId}] {MovieName} | VIP | Lounge: {loungeStr} | Fee: {ServiceFee:F0} | Price: {Price:F0} | Final: {GetFinalPrice():F2} | Booked: {bookedStr}");
+        }
+
+        public override object Clone() => new VIPTicket(this);
+    }
+
+    public class IMAXTicket : Ticket
+    {
+        public bool Is3D { get; set; }
+        public decimal Surcharge3D => Is3D ? 30m : 0m;
+
+        public IMAXTicket(string movieName, decimal price, bool is3D)
+            : base(movieName, price)
+        {
+            Is3D = is3D;
+        }
+
+        public IMAXTicket(IMAXTicket other) : base(other)
+        {
+            Is3D = other.Is3D;
+        }
+
+        public override decimal GetFinalPrice()
+        {
+            decimal basePlus3D = Price + Surcharge3D;
+            return basePlus3D + (basePlus3D * TaxRate);
+        }
+
+        public override void Print()
+        {
+            string is3DStr = Is3D ? "Yes" : "No";
+            string bookedStr = IsBooked ? "Yes" : "No";
+            Console.WriteLine($"[Ticket #{TicketId}] {MovieName} | IMAX | 3D: {is3DStr} | Price: {Price:F0} | Final: {GetFinalPrice():F2} | Booked: {bookedStr}");
+        }
+
+        public override object Clone() => new IMAXTicket(this);
+    }
+
+    #endregion
 }
